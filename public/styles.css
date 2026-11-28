@@ -348,7 +348,7 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
 .coverage-focus-controls button{min-height:64px;border-radius:8px 8px 0 0;border-bottom-width:3px}
 .coverage-focus-controls button[aria-pressed=true]{border-bottom-color:var(--green);font-weight:700}
 .coverage-detail-pages{background:#fff;border:1px solid #d1dbc7;border-top:0;border-radius:0 0 8px 8px;margin-top:0;padding:clamp(20px,4vw,44px)}
-.coverage-detail-pages article p,.about-biography p,.faq details p{max-width:none;color:#141414}
+.coverage-detail-pages article>p:last-child,.about-biography p,.faq details p{max-width:none;color:#141414}
 .about-biography{min-width:0;width:100%}
 .request-mode-controls{margin:0 0 24px;padding-top:16px;gap:8px;flex-wrap:wrap}
 .request-mode-controls button,.request-mode-controls button:first-child{flex:0 1 auto;min-height:48px;padding:9px 14px;border-radius:6px;width:fit-content;max-width:100%;border:1px solid #a9b79d}
