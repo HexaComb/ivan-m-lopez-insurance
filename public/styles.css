@@ -331,3 +331,45 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
 .footer-links svg{width:28px;height:28px;flex:none}
 @media(max-width:800px){.about-layout{grid-template-columns:1fr}.about-profile{max-width:480px;width:100%;margin-inline:auto}}
 @media(max-width:600px){.trust .wrap>span:last-child{margin-left:0}.trust .wrap>span:first-child{align-items:flex-start}.footer-links{justify-content:center;gap:16px 24px}}
+
+/* V2 review: compact headline, clear section bands, and readable detail panels. */
+.hero-band{background:#fafaf6}
+.hero-band .senior-hero .hero-headline-card{box-sizing:border-box;width:fit-content;max-width:100%;padding:clamp(16px,2vw,28px);border-left:4px solid var(--brand-green);border-radius:0 8px 8px 0;background:var(--hero-beige);margin-bottom:22px}
+.hero-headline-card h1{margin-bottom:0;font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.12}
+.hero-headline-card h1>span{display:block}
+.hero-direct a{font-weight:700;text-underline-offset:.18em;display:inline-block;padding-block:8px}
+.hero-direct a:last-child{white-space:nowrap}
+.senior-hero .hero-actions{display:flex}
+.hero-actions>.button:not(.secondary){background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero-actions>.button:not(.secondary):hover{background:var(--green);color:#fff}
+.coverage-moment{border-block:1px solid #d1dbc7}
+.coverage-choice-hint{text-align:center;color:#141414;margin:0 auto 20px}
+.coverage-focus-controls{gap:0}
+.coverage-focus-controls button{min-height:64px;border-radius:8px 8px 0 0;border-bottom-width:3px}
+.coverage-focus-controls button[aria-pressed=true]{border-bottom-color:var(--green);font-weight:700}
+.coverage-detail-pages{background:#fff;border:1px solid #d1dbc7;border-top:0;border-radius:0 0 8px 8px;margin-top:0;padding:clamp(20px,4vw,44px)}
+.coverage-detail-pages article>p:last-child,.about-biography p,.faq details p{max-width:none;color:#141414}
+.about-biography{min-width:0;width:100%}
+.request-mode-controls{margin:0 0 24px;padding-top:16px;gap:8px;flex-wrap:wrap}
+.request-mode-controls button,.request-mode-controls button:first-child{flex:0 1 auto;min-height:48px;padding:9px 14px;border-radius:6px;width:fit-content;max-width:100%;border:1px solid #a9b79d}
+.request-mode-controls button[aria-pressed=true]{border-color:var(--green)}
+#contact{width:100%;max-width:none}
+#contact>.contact{border-radius:0;padding-inline:max(24px,calc((100% - 1160px) / 2))}
+.contact .button:not(.secondary){background:var(--ink);color:white;border-color:var(--brand-green)}
+.contact .button:not(.secondary):hover{background:#fff;color:var(--ink);outline:0}
+.contact-details :is(h3,p,a){color:#fff}
+.faq details summary{font-weight:700}
+@media(min-width:1025px){
+  .site-header-shell .header{max-width:1280px;width:calc(100% - 48px)}
+  .site-header-shell .menu-panel,.site-header-shell .nav{gap:clamp(12px,1.65vw,25px)}
+  .site-header-shell .header>.brand{width:clamp(152px,17vw,210px)}
+  .site-header-shell .nav{flex-wrap:nowrap}
+}
+@media(max-width:660px){
+  .hero-headline-card h1{font-size:clamp(1.8rem,6.1vw,2.5rem)}
+  .hero-headline-card h1>span{display:inline}
+  .coverage-focus-controls{gap:4px}
+  .coverage-focus-controls button{min-height:48px;border-radius:6px}
+  .coverage-detail-pages{margin-top:10px;border-top:1px solid #d1dbc7;border-radius:8px}
+}
+@media print{.hero-band,.hero-band .senior-hero .hero-headline-card{background:white}.contact-details :is(h3,p,a){color:#000}}

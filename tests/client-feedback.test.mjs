@@ -8,7 +8,7 @@ for(const lang of ['en','es']) {
  test(`${lang}: client FAQs replace the printable guide`,()=>{
   const html=page(lang);
   assert.equal(clientFaqs[lang].length,11);
-  assert.equal((html.match(/<details>/g)||[]).length,11);
+  assert.equal((html.match(/<details name="insurance-faq">/g)||[]).length,11);
   for(const [question,answer] of clientFaqs[lang]) {
    assert.ok(html.includes(`<summary>${question}`));
    assert.ok(html.includes(answer));
@@ -29,8 +29,8 @@ for(const lang of ['en','es']) {
  test(`${lang}: direct contact and truthful disabled prototype`,()=>{
   const html=page(lang),hero=html.match(/<section class="hero-band"[\s\S]*?<\/section>/)[0];
   assert.match(hero, /href="#request-preview"/);
-  assert.ok(hero.includes('href="tel:+19256345702"'));
-  assert.ok(hero.includes('href="sms:+19256345702"'));
+  assert.ok(hero.includes('href="tel:+19256846712"'));
+  assert.ok(hero.includes('href="sms:+19256846712"'));
   assert.ok(html.includes('<fieldset disabled'));
   assert.doesNotMatch(html,/<form|type="submit"|submit an appointment request through our website/);
   assert.ok(html.includes(consent));
@@ -40,7 +40,7 @@ for(const lang of ['en','es']) {
 }
 test('requested English labels and first-person introduction are exact',()=>{
  const html=page('en');
- for(const label of ['Request a Free Consultation','Call Us','Text Us','How Can We Help?','Medicare Advantage','Medicare Supplement with Prescription Drug Plan','Employer & Group Health Plans','Let’s find coverage that works for you.','Give us a call','Licensed Independent Insurance Broker'])assert.ok(html.includes(label),label);
+ for(const label of ['Request a Free Consultation','Have a question? Give us a','Careers','How Can We Help?','Medicare Advantage','Medicare Supplement with Prescription Drug Plan','Employer & Group Health Plans','Let’s find coverage that works for you.','Licensed Independent Insurance Broker'])assert.ok(html.includes(label),label);
  assert.doesNotMatch(copy.en.lead,/Ivan M\. Lopez helps/);
 });
 test('PDF revision removes the green headline box and retains original portrait',async()=>{
