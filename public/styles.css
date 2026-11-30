@@ -296,9 +296,9 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
 
 /* Full-bleed hero surface; content remains on the shared centered grid. */
 .hero-band{width:100%;background:var(--hero-beige)}
-.hero-band .senior-hero{background:transparent;border:0;border-radius:0;margin-block:0;padding:clamp(36px,4vw,58px) 0;gap:50px}
+.hero-band .senior-hero{background:transparent;border:0;border-radius:0;margin-block:0;padding:clamp(14px,2.2vh,24px) 0;gap:50px}
 @media(max-width:800px){.hero-band .senior-hero{gap:32px}}
-@media(max-width:600px){.hero-band .senior-hero{padding:32px 0;gap:28px}}
+@media(max-width:600px){.hero-band .senior-hero{padding:24px 0;gap:24px}}
 @media print{.hero-band{background:white}}
 
 /* Senior-friendly contact controls. */
@@ -333,8 +333,12 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
 @media(max-width:600px){.trust .wrap>span:last-child{margin-left:0}.trust .wrap>span:first-child{align-items:flex-start}.footer-links{justify-content:center;gap:16px 24px}}
 
 /* V2 review: compact headline, clear section bands, and readable detail panels. */
-.hero-band{background:#fafaf6}
-.hero-band .senior-hero .hero-headline-card{box-sizing:border-box;width:fit-content;max-width:100%;padding:clamp(16px,2vw,28px);border-left:4px solid var(--brand-green);border-radius:0 8px 8px 0;background:var(--hero-beige);margin-bottom:22px}
+.hero-headline-card{border-left:4px solid var(--brand-green);padding-left:clamp(12px,1.6vw,22px);margin-bottom:16px}
+.senior-hero .hero-headline-card .eyebrow{margin-bottom:10px}
+.senior-hero .hero-lead{margin-bottom:0}
+.senior-hero .service-promise{margin-block:12px}
+.senior-hero .service-promise h2,.senior-hero .hero-direct{margin-bottom:0}
+.hero-band + .trust{background:#fff}
 .hero-headline-card h1{margin-bottom:0;font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.12}
 .hero-headline-card h1>span{display:block}
 .hero-direct a{font-weight:700;text-underline-offset:.18em;display:inline-block;padding-block:8px}
@@ -372,4 +376,4 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
   .coverage-focus-controls button{min-height:48px;border-radius:6px}
   .coverage-detail-pages{margin-top:10px;border-top:1px solid #d1dbc7;border-radius:8px}
 }
-@media print{.hero-band,.hero-band .senior-hero .hero-headline-card{background:white}.contact-details :is(h3,p,a){color:#000}}
+@media print{.hero-band{background:white}.contact-details :is(h3,p,a){color:#000}}

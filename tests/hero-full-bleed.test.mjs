@@ -18,6 +18,9 @@ test('hero surface removes the inset card without viewport-width overflow hacks'
   assert.match(rules, /\.hero-band\{width:100%;background:var\(--hero-beige\)\}/);
   assert.match(rules, /border:0;border-radius:0;margin-block:0/);
   assert.ok(!rules.includes('100vw'));
+  assert.equal((rules.match(/\.hero-band\{[^}]*background:[^}]*\}/g) || []).filter(rule => !rule.includes('background:white')).length, 1);
+  assert.doesNotMatch(rules, /\.hero-headline-card\{[^}]*background:/);
+  assert.match(rules, /\.hero-band \+ \.trust\{background:#fff\}/);
 });
 
 for(const lang of ['en','es'])test(`${lang}: hero offers consultation preview and one inline call-or-text prompt`,()=>{
