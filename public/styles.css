@@ -378,3 +378,19 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
   .coverage-detail-pages{margin-top:10px;border-top:1px solid #d1dbc7;border-radius:8px}
 }
 @media print{.hero-band{background:white}.contact-details :is(h3,p,a){color:#000}}
+
+/* Directory badges requested by Yami (Nov 23), rebuilt locally to satisfy the CSP. */
+.directory-badges{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.senior-hero .advisor-portrait:has(.directory-badges){margin-top:0}
+.badge-agents-hub{flex:none;display:block;line-height:0;border-radius:6px}
+.advisor-portrait .badge-agents-hub img{width:56px;height:auto;max-height:none;object-fit:contain;border-radius:0;box-shadow:none}
+.badge-broker-directory{display:inline-flex;align-items:stretch;width:268px;max-width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;text-decoration:none;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.badge-mark{display:flex;align-items:center;justify-content:center;padding:8px 10px;background:#0b2962}
+.badge-logo{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:#0b2962;overflow:hidden}
+.badge-logo::before{content:"";position:absolute;left:0;top:0;width:30%;height:100%;background:#2563eb}
+.badge-logo b{position:relative;color:#fff;font:800 17px/1 Arial,Helvetica,sans-serif;letter-spacing:-.05em}
+.badge-text{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;line-height:1.15;white-space:nowrap}
+.badge-text small{color:#6b7280;font:600 10px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.advisor-portrait .badge-text strong{display:flex;align-items:center;gap:6px;font:700 14px/1.15 Arial,Helvetica,sans-serif;color:#0f172a}
+.badge-check{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:999px;background:#10b981;color:#fff;font:700 11px/1 Arial,Helvetica,sans-serif}
+@media print{.directory-badges{display:none}}

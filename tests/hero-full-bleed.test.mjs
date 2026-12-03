@@ -7,7 +7,7 @@ test('both language heroes use a full-width surface around centered content', ()
   for (const lang of ['en', 'es']) {
     const html = page(lang);
     assert.match(html, /<section class="hero-band" aria-labelledby="hero-title"><div class="wrap hero senior-hero">/);
-    assert.match(html, /<\/figcaption><\/figure><\/div><\/section>/);
+    assert.match(html, /<\/figcaption><div class="directory-badges"[\s\S]*?<\/div><\/figure><\/div><\/section>/);
     assert.ok(!html.includes('<video'));
     assert.match(html, /<fieldset disabled/);
   }

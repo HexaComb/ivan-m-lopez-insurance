@@ -27,3 +27,15 @@ test('About biography text is black and spans the full column (BugSmash #34, #35
   assert.match(css, /\.split>\.about-biography>p:not\(\.eyebrow\):not\(\.handwritten\)\{max-width:none;color:#141414\}/);
   assert.ok(css.indexOf('.split>.about-biography>p:not(.eyebrow):not(.handwritten)') > css.indexOf('.split>div>p:not(.eyebrow)'));
 });
+
+for (const lang of ['en', 'es']) {
+  test(`${lang}: hero headshot shows both directory badges with self-hosted assets`, () => {
+    const hero = page(lang).match(/<section class="hero-band"[\s\S]*?<\/section>/)[0];
+    const badges = hero.match(/<div class="directory-badges"[\s\S]*?<\/a><\/div>/)[0];
+    assert.match(badges, /href="https:\/\/medicareagentshub\.com\/agents\/ivan-lopez\?ref=badge" target="_blank" rel="noopener"/);
+    assert.match(badges, /src="\/assets\/top-rated-medicare-agent\.png"[^>]*width="180" height="156"/);
+    assert.match(badges, /href="https:\/\/medicarebrokerdirectory\.com\/medicare-broker\/ivan-lopez" target="_blank" rel="noopener"/);
+    assert.match(badges, /Verified Local Broker/);
+    assert.doesNotMatch(badges, /style=|src="https?:/);
+  });
+}
