@@ -20,3 +20,10 @@ for (const lang of ['en', 'es']) {
    assert.match(serviceTopics[lang][1].text, expected);
  });
 }
+
+test('About biography text is black and spans the full column (BugSmash #34, #35)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../public/styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.split>\.about-biography>p:not\(\.eyebrow\):not\(\.handwritten\)\{max-width:none;color:#141414\}/);
+  assert.ok(css.indexOf('.split>.about-biography>p:not(.eyebrow):not(.handwritten)') > css.indexOf('.split>div>p:not(.eyebrow)'));
+});
