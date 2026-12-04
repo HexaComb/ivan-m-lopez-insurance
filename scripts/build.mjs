@@ -12,7 +12,7 @@ export const copy = {
 // First-person client voice, with the supplied disclosures left unchanged.
 Object.assign(copy.en, {
  nav:['Our Services','About Ivan','Questions','Contact Us'],role:'Licensed Independent Insurance Broker',eyebrow:'Licensed Independent Insurance Broker',
- lead:"With nearly 20 years of experience, we are here to help you explore your options and make informed decisions about your coverage.",
+ lead:"Understanding your health insurance choices doesn't have to be overwhelming.",
  aboutEye:"Hi, I'm Ivan",
  aboutText:'I’m a Licensed Independent Insurance Broker specializing in Medicare. Based in Brentwood, I also help individuals and businesses understand their health insurance options.',
  coverLead:'Whether you’re exploring Medicare or looking for other health insurance, we’re here to help you understand the options available to you.',
@@ -24,7 +24,7 @@ Object.assign(copy.en, {
 });
 Object.assign(copy.es, {
  nav:['Nuestros servicios','Conozca a Ivan','Preguntas','Contáctenos'],role:'Corredor de seguros independiente con licencia',eyebrow:'Corredor de seguros independiente con licencia',
- lead:'Con casi 20 años de experiencia, estamos aquí para ayudarle a explorar sus opciones y tomar decisiones informadas sobre su cobertura.',
+ lead:'Entender sus opciones de seguro de salud no tiene por qué ser abrumador.',
  aboutEye:'Hola, soy Ivan',
  aboutText:'Soy corredor de seguros independiente con licencia y me especializo en Medicare. Desde Brentwood, también ayudo a personas y empresas a entender sus opciones de seguro de salud.',
  coverLead:'Ya sea que esté explorando Medicare u otro seguro de salud, estamos aquí para ayudarle a entender las opciones disponibles.',

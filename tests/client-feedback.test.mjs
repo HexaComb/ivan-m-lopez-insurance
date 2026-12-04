@@ -63,9 +63,10 @@ test('logo-green heading text and border exceed normal-text AA contrast',async()
 });
 
 
-// BugSmash #57: Yami asked to remove the hero's opening "doesn't have to be overwhelming" sentence.
-test('hero lead drops the "overwhelming" opener in both languages',()=>{
- assert.equal(copy.en.lead,'With nearly 20 years of experience, we are here to help you explore your options and make informed decisions about your coverage.');
- assert.equal(copy.es.lead,'Con casi 20 años de experiencia, estamos aquí para ayudarle a explorar sus opciones y tomar decisiones informadas sobre su cobertura.');
- for(const lang of ['en','es'])assert.doesNotMatch(page(lang),/overwhelming|abrumador/);
+// BugSmash #57: Yami asked to remove the hero's "With nearly 20 years of experience…" sentence.
+test('hero lead keeps only the "overwhelming" sentence in both languages',()=>{
+ assert.equal(copy.en.lead,"Understanding your health insurance choices doesn't have to be overwhelming.");
+ assert.equal(copy.es.lead,'Entender sus opciones de seguro de salud no tiene por qué ser abrumador.');
+ assert.doesNotMatch(page('en'),/With nearly 20 years of experience, we are here/);
+ assert.doesNotMatch(page('es'),/Con casi 20 años de experiencia, estamos aquí/);
 });
