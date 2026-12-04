@@ -62,3 +62,10 @@ test('logo-green heading text and border exceed normal-text AA contrast',async()
  assert.ok(contrast>=4.5,`Heading and border contrast: ${contrast.toFixed(2)}:1`);
 });
 
+
+// BugSmash #57: Yami asked to remove the hero's opening "doesn't have to be overwhelming" sentence.
+test('hero lead drops the "overwhelming" opener in both languages',()=>{
+ assert.equal(copy.en.lead,'With nearly 20 years of experience, we are here to help you explore your options and make informed decisions about your coverage.');
+ assert.equal(copy.es.lead,'Con casi 20 años de experiencia, estamos aquí para ayudarle a explorar sus opciones y tomar decisiones informadas sobre su cobertura.');
+ for(const lang of ['en','es'])assert.doesNotMatch(page(lang),/overwhelming|abrumador/);
+});
