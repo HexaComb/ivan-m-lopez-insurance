@@ -34,6 +34,10 @@ export function initializeCoverageMotion(doc, env = window) {
           { duration: 350, easing: 'cubic-bezier(.22,1,.36,1)' });
       });
     });
+    // BugSmash #63: clicking an illustration does exactly what clicking its tab does.
+    root.querySelectorAll('[data-art]').forEach(art => {
+      art.addEventListener('click', () => root.querySelector(`[data-focus="${art.dataset.art}"]`)?.click());
+    });
     controls.hidden = false;
     selectCoverageDetail(root, initialButton.dataset.focus);
     root.classList.add('is-enhanced');

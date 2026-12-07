@@ -394,3 +394,38 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
 .advisor-portrait .badge-text strong{display:flex;align-items:center;gap:6px;font:700 14px/1.15 Arial,Helvetica,sans-serif;color:#0f172a}
 .badge-check{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:999px;background:#10b981;color:#fff;font:700 11px/1 Arial,Helvetica,sans-serif}
 @media print{.directory-badges{display:none}}
+
+/* BugSmash Dec 4 review (#58, #59, #61, #62, #63, #65, #66, #67). */
+/* #61: Van Berg logo sits in the top-left corner on desktop. */
+@media(min-width:1025px){.site-header-shell .header{max-width:none;width:calc(100% - 64px)}}
+/* #58: larger directory badges to the right of the headshot. */
+@media(min-width:1025px){
+  .senior-hero{grid-template-columns:minmax(0,1fr) auto}
+  .senior-hero .advisor-portrait{display:grid;grid-template-columns:minmax(0,1fr) 140px;column-gap:18px;width:clamp(400px,35vw,490px);max-width:none;align-items:start}
+  .senior-hero .advisor-portrait>img{grid-column:1;grid-row:1}
+  .senior-hero .advisor-portrait>figcaption{grid-column:1/-1;grid-row:2}
+  .senior-hero .directory-badges{grid-column:2;grid-row:1;flex-direction:column;align-items:center;gap:18px;margin-top:0;align-self:center}
+  .advisor-portrait .badge-agents-hub img{width:124px}
+  .badge-broker-directory{flex-direction:column;width:140px;border-radius:12px}
+  .badge-mark{padding:12px}
+  .badge-logo{width:40px;height:40px;border-radius:9px}
+  .badge-logo b{font-size:22px}
+  .badge-text{align-items:center;padding:10px 8px 12px;text-align:center;white-space:normal}
+  .badge-text small{font-size:11px;line-height:1.25}
+  .advisor-portrait .badge-text strong{flex-wrap:wrap;justify-content:center;font-size:15px}
+}
+@media(max-width:1024px){.advisor-portrait .badge-agents-hub img{width:72px}.badge-broker-directory{width:290px}}
+/* #59: wider About section, smaller photo column, more room for the biography. */
+@media(min-width:801px){#about .about-layout{width:min(1440px,calc(100% - 64px));grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}}
+/* #62: "Follow Our Social Media" jumps to the social links in the footer. */
+.trust .social-jump{display:flex;align-items:center;gap:10px;font-weight:700;text-underline-offset:5px}
+.trust .social-jump:hover{text-decoration-thickness:2px}
+/* #63: the service illustrations are clickable like their tabs. */
+.is-enhanced .care-orbit{cursor:pointer}
+.is-enhanced .care-orbit:hover .orbit-disc{fill:#e8eddf}
+.is-enhanced .care-orbit.is-selected:hover .orbit-disc{fill:#dce5cd}
+/* #65, #66: black text on the service tabs and the request preview. */
+.coverage-moment .coverage-focus-controls button,.coverage-moment .coverage-focus-controls button[aria-pressed]:hover{color:#141414}
+.request-prototype .request-mode-controls button,.request-prototype .request-mode-controls button[aria-pressed]:hover,.request-prototype .request-fields label,.request-prototype .request-fields select,.request-prototype [data-request-panel] p,.request-prototype .prototype-consent label{color:#141414}
+/* #67: social links above the Van Berg logo in the footer. */
+.footer-top>.footer-links{margin:0 0 35px}
