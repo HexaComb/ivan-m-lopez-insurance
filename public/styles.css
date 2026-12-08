@@ -429,3 +429,8 @@ body,.soft,.coverage-moment,.guide-index,.notes-sheet{background:#fff}
 .request-prototype .request-mode-controls button,.request-prototype .request-mode-controls button[aria-pressed]:hover,.request-prototype .request-fields label,.request-prototype .request-fields select,.request-prototype [data-request-panel] p,.request-prototype .prototype-consent label{color:#141414}
 /* #67: social links above the Van Berg logo in the footer. */
 .footer-top>.footer-links{margin:0 0 35px}
+
+/* Medicare Agent Scout artwork supplied by Taliah. */
+.badge-agent-scout{flex:none;display:block;line-height:0;border-radius:6px}
+.advisor-portrait .badge-agent-scout img{width:82px;height:auto;max-height:none;object-fit:contain;border-radius:0;box-shadow:none}
+@media(min-width:1025px){.advisor-portrait .badge-agent-scout img{width:100px}}
