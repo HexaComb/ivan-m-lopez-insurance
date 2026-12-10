@@ -7,14 +7,20 @@ const icons = {
   linkedin: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 10v7M11 17v-7m0 3c0-4 6-4 6 0v4"/><circle cx="7" cy="7" r=".7" fill="currentColor" stroke="none"/>'
 };
 
-export function socialLinks(lang) {
+export const reviewUrl = 'https://medicarebrokerdirectory.com/review/ivan-lopez';
+
+// BugSmash #71: Yami asked for this order: Linktree, Facebook, Instagram, X, LinkedIn.
+export function socialLinks() {
   const links = [
-    ['review', lang === 'en' ? 'Write Us a Review' : 'Escríbanos una reseña', 'https://medicarebrokerdirectory.com/review/ivan-lopez'],
     ['linktree', 'Linktree', 'https://linktr.ee/IvanMLopez'],
     ['facebook', 'Facebook', 'https://www.facebook.com/people/Ivan-M-Lopez/61594200754350/'],
     ['instagram', 'Instagram', 'https://www.instagram.com/ivanm.lopezinsurance'],
     ['x', 'X', 'https://x.com/IvanMLopezins'],
     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/ivan-m-lopez-02979180']
   ];
-  return links.map(([icon, label, href]) => `<a href="${href}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[icon]}</svg><span>${label}</span></a>`).join('');
+  return links.map(([icon, label, href]) => `<a class="social-${icon}" href="${href}"><span class="social-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[icon]}</svg></span><span>${label}</span></a>`).join('');
+}
+
+export function reviewStars() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons.review}</svg>`.repeat(5);
 }

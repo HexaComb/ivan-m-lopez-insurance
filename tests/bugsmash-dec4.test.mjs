@@ -21,7 +21,7 @@ for (const lang of ['en', 'es']) {
     const trust = html.match(/<div class="trust"><div class="wrap">([\s\S]*?)<\/div><\/div>/)[1];
     assert.ok(trust.startsWith('<a class="social-jump" href="#social">'));
     assert.ok(trust.includes(en ? 'Follow Our Social Media' : 'Síganos en redes sociales'));
-    assert.match(html, /<nav class="footer-links" id="social"/);
+    assert.match(html, /<section class="follow-along" id="social"/);
   });
 
   test(`${lang}: footer social links come before the Van Berg logo (BugSmash #67)`, () => {

@@ -26,7 +26,7 @@ for(const lang of ['en','es']){
  });
 }
 test('Spanish help link, white background, and minimum text-size declarations',async()=>{
- assert.ok(page('en').includes('>Ayuda En Español</a>'));
+ assert.ok(page('en').includes('<a class="lang-option" href="/es/" lang="es" hreflang="es">Español</a>'));
  const css=await readFile(new URL('../public/styles.css',import.meta.url),'utf8');
  assert.ok(css.includes('font-size:20px'));
  assert.ok(css.includes('--paper:#fff;--white:#fff'));

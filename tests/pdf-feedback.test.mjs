@@ -19,7 +19,7 @@ for(const lang of ['en','es'])test(`${lang}: annotated PDF changes preserve safe
  const positions=['Suite A5',lang==='en'?'Office hours':'Horario de oficina','tel:+19256345702','tel:+19256846712','mailto:ivan@vanbergins.com'].map(x=>contact.indexOf(x));
  assert.ok(positions.every((x,i)=>x>=0&&(!i||x>positions[i-1])));
  const footer=html.slice(html.indexOf('<nav class="footer-links"'));
- const links=[lang==='en'?'>Write Us a Review<':'>Escríbanos una reseña<','>Linktree<','>Facebook<','>Instagram<','>X<','>LinkedIn<'].map(x=>footer.indexOf(x));
+ const links=['>Linktree<','>Facebook<','>Instagram<','>X<','>LinkedIn<',lang==='en'?'>Leave Ivan a Review<':'>Deje una reseña para Ivan<'].map(x=>footer.indexOf(x));
  assert.ok(links.every((x,i)=>x>=0&&(!i||x>links[i-1])));
  assert.ok(footer.includes('href="https://medicarebrokerdirectory.com/review/ivan-lopez"'));
  const text=html.replace(/<[^>]*>/g,'');

@@ -1,23 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { page, copy } from '../scripts/build.mjs';
+import { page } from '../scripts/build.mjs';
 
 for (const lang of ['en', 'es']) {
   test(`${lang}: floating language shortcut opens the existing translated page`, () => {
     const html = page(lang);
     const language = lang === 'en' ? 'es' : 'en';
-    const floating = html.match(/<a class="floating-language"[^>]*>[^<]*<\/a>/)?.[0];
+    const floating = html.match(/<div class="floating-language">[\s\S]*?<\/span><\/div><\/div>/)?.[0];
     assert.ok(floating);
-    assert.ok(floating.includes(`href="${copy[lang].langPath}"`));
-    assert.ok(floating.includes(`lang="${language}"`));
-    assert.ok(floating.includes(`hreflang="${language}"`));
-    assert.ok(floating.endsWith(`>${copy[lang].lang}</a>`));
-    assert.doesNotMatch(floating, /hidden|onclick|target=|role="button"/);
+    // BugSmash #72: "English | Español" switch; the current language is marked, the other links to its page.
+    const other = `<a class="lang-option" href="${language === 'es' ? '/es/' : '/'}" lang="${language}" hreflang="${language}">${language === 'es' ? 'Español' : 'English'}</a>`;
+    const current = `<span class="lang-option" aria-current="true" lang="${lang}">${lang === 'es' ? 'Español' : 'English'}</span>`;
+    assert.ok(floating.includes(other) && floating.includes(current));
+    assert.ok(floating.indexOf('>English<') < floating.indexOf('>Español<'));
+    assert.doesNotMatch(floating, /\shidden[\s>=]|onclick|target=|role="button"/);
     const header = html.match(/<header[\s\S]*?<\/header>/)[0];
-    assert.ok(header.includes(`>${copy[lang].lang}</a>`));
+    assert.ok(header.includes(other) && header.includes(current));
     assert.ok(html.includes('<div class="site-header-shell"><header'));
-    assert.ok(html.includes('</header></div><a class="floating-language"'));
+    assert.ok(html.includes('</header></div><div class="floating-language">'));
   });
 }
 

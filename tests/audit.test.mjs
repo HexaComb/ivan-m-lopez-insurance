@@ -22,7 +22,7 @@ for (const lang of ['en', 'es']) {
   const header=page(lang).match(/<header[\s\S]*?<\/header>/)[0];
   assert.equal((header.match(/class="section-link"/g)||[]).length,4);
   for(const label of copy[lang].nav)assert.ok(header.includes(`>${label}</a>`));
-  assert.ok(header.includes('</nav><a class="lang"'));
+  assert.ok(header.includes('</nav><div class="lang lang-switch" role="group"'));
   assert.ok(header.includes('aria-controls="site-menu"'));
   assert.ok(header.includes('data-menu-toggle'));
   assert.doesNotMatch(header, /id="site-menu"[^>]*hidden/);
