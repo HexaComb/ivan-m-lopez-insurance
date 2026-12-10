@@ -47,7 +47,7 @@ test('review CSS: centred menu, even trust strip, wider hero, bio level with the
   assert.match(review, /\.site-header-shell \.header\{display:grid;grid-template-columns:auto minmax\(0,1fr\) auto/);
   assert.match(review, /\.site-header-shell \.header>\.menu-panel\{display:contents\}/);
   assert.match(review, /\.site-header-shell \.menu-panel>\.lang\{grid-column:3;justify-self:end\}/);
-  assert.match(review, /\.hero-band\+\.trust \.wrap\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(review, /\.hero-band\+\.trust \.wrap\{display:grid;grid-template-columns:auto minmax\(0,1fr\) auto/);
   assert.match(review, /\.hero-band \.senior-hero\{column-gap:clamp\(60px,8vw,150px\)\}/);
   assert.match(review, /#about \.about-layout>\.about-profile\{display:contents\}/);
   assert.match(review, /#about \.about-biography\{grid-column:2;grid-row:2\}/);
