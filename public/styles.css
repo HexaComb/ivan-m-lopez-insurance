@@ -497,3 +497,10 @@ a.lang-option:focus-visible{outline:3px solid #a16223;outline-offset:-3px}
 .review-button:hover{text-decoration:underline;text-underline-offset:4px}
 .review-button:focus-visible,.follow-along .footer-links a:focus-visible{outline:3px solid #a16223;outline-offset:3px}
 @media(max-width:600px){.follow-along .footer-links{gap:16px 20px}.social-tile{width:56px;height:56px}}
+
+/* BugSmash Dec 10 review (#76, #77, #78, #80, #82, #83, #84, #85). */
+/* #78, #80, #82, #83, #84, #85: black text on the menu, hero headline, photo caption and section headings. */
+.header .nav .section-link,.senior-hero .hero-headline-card h1,.senior-hero .advisor-portrait figcaption,.senior-hero .advisor-portrait figcaption :is(strong,span),.everyday-intro h2,.request-prototype>h2,.faq-section>h2{color:#141414}
+/* #76: review stars filled in yellow. */
+.review-stars{color:#f5b400}
+.review-stars svg{fill:currentColor}
